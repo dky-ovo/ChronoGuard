@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+my-run.csv
+records.csv
+adapter.cjs
+regression.test.cjs
+proposed-targets.json
+chronoguard-*.json
+*.log
+
+previews/

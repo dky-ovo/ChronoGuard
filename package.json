@@ -1,0 +1,19 @@
+{
+  "name": "chronoguard-lab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Detect shared scheduling errors and turn deadlines into regression tests.",
+  "author": "Kaiyu Du",
+  "bin": {
+    "chronoguard": "bin/chronoguard.cjs"
+  },
+  "main": "src/foldprobe.cjs",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.cjs",
+    "demo": "node bin/chronoguard.cjs demo"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

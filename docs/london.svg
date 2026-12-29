@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350" role="img" aria-labelledby="title desc">
+<title id="title">Two London instants share the same clock reading</title>
+<desc id="desc">On the recorded host, converting through an offset-free time string makes JS Date choose the earlier instant and SQLite the later one. Preserving UTC or Unix seconds keeps all four values.</desc>
+<rect width="1080" height="350" rx="18" fill="#192725"/>
+<g font-family="system-ui,sans-serif" fill="#eff7f2">
+<text x="40" y="41" font-size="14" fill="#b9ebcc" letter-spacing="2" font-weight="600">RECORDED RUN  /  EUROPE/LONDON  /  27 OCT 2024</text>
+<text x="40" y="90" font-size="33" font-weight="650">One clock reading, two different instants.</text>
+<g fill="#bfd0c9" font-size="16"><text x="40" y="139">Written UTC</text><text x="280" y="139">Saved as local text</text><text x="552" y="139">JS Date read</text><text x="813" y="139">SQLite read</text></g>
+<path d="M40 154H1040M40 219H1040M40 282H1040" fill="none" stroke="#48615b"/>
+<g font-family="ui-monospace,monospace" font-size="21">
+<text x="40" y="196">00:30Z</text><text x="40" y="260">01:30Z</text>
+<text x="280" y="196">01:30</text><text x="280" y="260">01:30</text>
+<text x="552" y="196" fill="#b9ebcc">00:30Z</text><text x="552" y="260" fill="#ff996f">00:30Z  −1 h</text>
+<text x="813" y="196" fill="#ff996f">01:30Z  +1 h</text><text x="813" y="260" fill="#b9ebcc">01:30Z</text>
+</g>
+<g fill="#b9ebcc" font-size="18" font-weight="550"><text x="40" y="322">After storing UTC in JS and Unix seconds in SQLite, all four read-backs matched.</text></g>
+</g></svg>

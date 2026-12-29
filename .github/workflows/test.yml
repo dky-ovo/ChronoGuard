@@ -1,0 +1,46 @@
+name: Verify ChronoGuard
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node build.cjs --check
+      - run: node --test
+      - run: node bin/chronoguard.cjs demo
+      - run: node bin/chronoguard.cjs audit examples/retest.csv
+      - run: node bin/chronoguard.cjs test examples/utc.cjs Europe/London 2024
+      - run: python3 examples/sqlite_demo.py
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund --package-lock=false playwright-core@1.56.1
+      - run: node scripts/browser-check.cjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: browser-previews
+          path: previews/*.png
+          retention-days: 7
