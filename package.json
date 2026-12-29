@@ -4,6 +4,8 @@
   "private": true,
   "description": "Detect shared scheduling errors and turn deadlines into regression tests.",
   "author": "Kaiyu Du",
+  "license": "MIT",
+  "repository": "github:dky-ovo/ChronoGuard",
   "bin": {
     "chronoguard": "bin/chronoguard.cjs"
   },

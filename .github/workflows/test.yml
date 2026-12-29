@@ -37,6 +37,14 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund --package-lock=false playwright-core@1.56.1
+      - name: Add Chinese fonts for browser screenshots
+        run: |
+          cd "$RUNNER_TEMP"
+          apt-get download fonts-noto-cjk
+          dpkg-deb -x fonts-noto-cjk*.deb cjk
+          mkdir -p "$HOME/.local/share/fonts"
+          cp cjk/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
       - run: node scripts/browser-check.cjs
       - uses: actions/upload-artifact@v7
         if: always()

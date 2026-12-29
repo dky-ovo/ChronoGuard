@@ -69,3 +69,7 @@ node --test
 ```
 
 Found a case we missed? [Open an issue](https://github.com/dky-ovo/ChronoGuard/issues/new/choose) with a minimal synthetic input, the intended UTC instant and the observed result. Please remove personal identifiers and private logs.
+
+## License
+
+[MIT](LICENSE) © 2026 Kaiyu Du. You may use, modify, distribute and sell copies. Keep the copyright and permission notices in all copies or substantial portions of the software.

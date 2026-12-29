@@ -46,18 +46,18 @@
     scan:[['New York · 2027','纽约 · 2027','America/New_York','2027'],['Lord Howe · 2026','豪勋爵岛 · 2026','Australia/Lord_Howe','2026'],['Apia · 2011','阿皮亚 · 2011','Pacific/Apia','2011'],['Hong Kong · 2027','香港 · 2027','Asia/Hong_Kong','2027']]
   };
   const states={};
-  let selected=0, search='', uploadID=0, noteTimer, custom='', lastMode='', sourceLabel='';
+  let fromFile=false, selected=0, search='', uploadID=0, noteTimer, custom='', lastMode='', sourceLabel='';
   const names=()=>({matrix:t('Schedule audit','跨平台检测'),compare:t('Timestamp','单条诊断'),elapsed:t('Duration','时长核验'),scan:t('Transitions','时区扫描')});
   function loadPreset(n){
     const [, , a,b,c]=fixtures[mode][n];
     states[mode]={index:n,values:mode==='matrix'?[a]:[a,b,c||'']};
     restore();
   }
-  function restore(){
+  function restore(resetFilters=true){
     const {values:v}=states[mode];
     if(mode==='matrix'){
       $('data').value=v[0];
-      $('search').value=search='';issuesOnly=false;page=0;
+      if(resetFilters){$('search').value=search='';issuesOnly=false;page=0;}
     }else [$('zone').value,$('first').value,$('second').value]=v;
     renderUI();run();
   }
@@ -65,7 +65,7 @@
   function switchMode(m){
     if(m===mode&&states[m])return;
     mode=m;lastMode='';
-    if(states[m])restore();else loadPreset(0);
+    if(states[m])restore(false);else loadPreset(0);
   }
   function changed(){
     states[mode]={index:-1,values:getValues()};renderUI();reset();
@@ -164,6 +164,7 @@
     add(d,'span',join);const right=add(d,'div');add(right,'small',r);add(right,'b',b);
   }
   function foot(a,b){
+    $('plotFoot').className='';
     $('plotFoot').replaceChildren();add($('plotFoot'),'span',a);add($('plotFoot'),'span',b);
   }
   function magnitude(ms){
@@ -218,6 +219,7 @@
     add(chart,'span',magnitude(diff),'interval');
     const local=p=>p.local.slice(11)+'  UTC'+p.offset;
     foot(local(a),local(b));
+    $('plotFoot').className='aligned';
   }
   function button(label,click){
     const btn=add($('options'),'button',label);btn.type='button';btn.onclick=click;
@@ -312,6 +314,7 @@
     $('thead').replaceChildren();$('tbody').replaceChildren();
     const tr=add($('thead'),'tr');
     [t('Task','任务'),t('Platform','平台'),t('Expected · UTC','目标 · UTC'),t('Recorded · UTC','读回 · UTC'),t('Result','初次结果'),t('Retest','复测')].forEach(h=>add(tr,'th',h));
+    const labels=Array.from(tr.children,th=>th.textContent);
     const entries=view.slice(page*12,page*12+12);
     if(!entries.some(e=>e.i===selected))selected=entries[0]?.i??-1;
     const show=(row,p,v)=>{
@@ -345,6 +348,7 @@
         add(after,'strong',fixed?t('Fixed','已修复'):regression?t('Regression','新增问题'):statuses(x.afterStatus),x.afterStatus==='match'?'pass':'');
         add(after,'small',x.afterDeltaMs?seconds(x.afterDeltaMs):x.after);
       }else add(after,'strong',t('Not run','未复测'),'waiting');
+      Array.from(row.children).forEach((cell,k)=>{cell.dataset.label=labels[k];});
     }
     choose(selected);
     $('empty').hidden=!!entries.length;text('empty',t('No records match this filter.','没有符合条件的记录。'));
@@ -465,15 +469,15 @@
       try{body=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());}
       catch{throw new Error(t('Use a UTF-8 file.','请使用 UTF-8 文件。'));}
       if(ticket!==uploadID||mode!=='matrix')return;
-      $('data').value=body;
+      $('data').value=body;fromFile=true;
+      $('auditNow').disabled=false;
     }catch(e){if(ticket===uploadID)text('fileError',e.message);}
-    finally{if(ticket===uploadID)$('auditNow').disabled=false;}
   }
   function report(){
     return {tool:'ChronoGuard',version:'0.2.0',mode,source:recordType,results:data};
   }
   function openImport(){
-    uploadID++;$('auditNow').disabled=false;
+    fromFile=false;uploadID++;$('auditNow').disabled=false;
     $('data').value=states.matrix.values[0];text('fileError','');
     $('importDialog').showModal();
   }
@@ -487,7 +491,7 @@
   $('auditNow').onclick=()=>{
     const body=$('data').value;
     try{ audit(body); }catch(e){text('fileError',e.message);return;}
-    if(body!==states.matrix.values[0]){
+    if(fromFile||body!==states.matrix.values[0]){
       custom=body;states.matrix={index:-1,values:[custom]};selected=0;
     }
     $('importDialog').close();restore();

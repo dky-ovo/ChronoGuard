@@ -2,9 +2,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const read = p => fs.readFileSync(path.join(__dirname,p),'utf8');
-const files = {STYLE:'web/style.css',CORE:'src/foldprobe.cjs',MATRIX:'src/matrix.cjs',
+const files = {LICENSE:'LICENSE',STYLE:'web/style.css',CORE:'src/foldprobe.cjs',MATRIX:'src/matrix.cjs',
   EXPORT:'src/regression.cjs',APP:'web/app.js'};
-const html = read('web/index.html').replace(/\/\*(STYLE|CORE|MATRIX|EXPORT|APP)\*\//g,
+const html = read('web/index.html').replace(/\/\*(LICENSE|CORE|MATRIX|EXPORT|APP)\*\//g,
   (_,key) => read(files[key]));
 const target = path.join(__dirname,'ChronoGuard.html');
 if (process.argv.includes('--check')) {

@@ -56,7 +56,7 @@ For a trusted local JavaScript module, you can also run a full year of transitio
 node bin/chronoguard.cjs test ./adapter.cjs America/New_York 2027 --json
 ```
 
-The CLI supplies synthetic metadata for this command. To use other languages, export the JSON from Zone scan or run `node bin/chronoguard.cjs scan Europe/London 2024 --json`. Each change has a half-open local interval, a skipped or repeated local example and absolute UTC cases. Feed the cases to your existing test system and import the captured records for comparison.
+The CLI supplies synthetic metadata for this command. To use other languages, export the JSON from Transitions or run `node bin/chronoguard.cjs scan Europe/London 2024 --json`. Each change has a half-open local interval, a skipped or repeated local example and absolute UTC cases. Feed the cases to your existing test system and import the captured records for comparison.
 
 ## CI and repairs
 

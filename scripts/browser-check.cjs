@@ -17,14 +17,19 @@ async function main(){
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('#headline').innerText(),'1h early');
     const checkWidth=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-    for(const w of [1360,820,390]){
+    for(const w of [1360,820,390,320]){
       await page.setViewportSize({width:w,height:900});
       await checkWidth();
+      assert.ok(await page.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Table clipped at '+w);
       await page.screenshot({path:'previews/audit-'+w+'.png',fullPage:true});
     }
+    await page.setViewportSize({width:390,height:900});
     await page.locator('#lang').click();
     assert.equal(await page.locator('#headline').innerText(),'提前 1 小时');
     await checkWidth();
+    await page.screenshot({path:'previews/zh-390.png',fullPage:true});
+    await page.setViewportSize({width:1360,height:920});
+    await page.screenshot({path:'previews/zh-1360.png',fullPage:true});
     await page.locator('#lang').click();
     await page.setViewportSize({width:1360,height:920});
     await page.locator('#tbody tr').nth(2).click();
@@ -33,11 +38,17 @@ async function main(){
     assert.equal(await page.locator('#status').textContent(),'Recorded run');
     await page.locator('#preset').selectOption('0');
     await page.locator('#importBtn').click();
+    await page.locator('#file').setInputFiles({name:'invalid.csv',mimeType:'text/csv',buffer:Buffer.from([255,255])});
+    await page.waitForFunction(()=>document.querySelector('#fileError').textContent.includes('UTF-8'));
+    assert.ok(await page.locator('#auditNow').isDisabled());
     await page.locator('#file').setInputFiles('examples/observed.csv');
     await page.waitForFunction(()=>document.querySelector('#data').value.includes('SQLite'));
     await page.locator('#auditNow').click();
     assert.equal(await page.locator('#status').textContent(),'Imported');
+    assert.equal(await page.locator('#headline').textContent(),'Exact match');
+    await page.locator('#tbody tr').nth(1).click();
     assert.equal(await page.locator('#headline').textContent(),'Fixed');
+    assert.ok((await page.locator('#scope').innerText()).includes('SQLite'));
     assert.equal(await page.locator('#tbody tr').count(),4);
     await page.locator('#exportBtn').click();
     const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#test').click()]);

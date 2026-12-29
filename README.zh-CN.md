@@ -67,3 +67,7 @@ node --test
 ```
 
 发现漏检案例时，欢迎[提交问题](https://github.com/dky-ovo/ChronoGuard/issues/new/choose)。请附最小模拟输入、目标 UTC 时刻和观测值，提前移除个人标识与私有日志。
+
+## 许可协议
+
+[MIT](LICENSE) © 2026 Kaiyu Du。允许使用、修改、分发和商用。在软件副本或包含软件实质性部分的副本中，请保留版权和许可声明。
