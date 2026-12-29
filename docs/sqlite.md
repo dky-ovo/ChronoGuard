@@ -4,6 +4,8 @@
 
 Run the [in-memory example](../examples/sqlite_demo.py) from the repository root.
 
+![Two occurrences of 01:30 and the measured read-back errors](london.svg)
+
 ```sh
 python3 examples/sqlite_demo.py
 ```

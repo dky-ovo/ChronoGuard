@@ -1,6 +1,6 @@
 # ChronoGuard
 
-[English](README.md) · [下载 ZIP](https://github.com/dky-ovo/ChronoGuard/archive/refs/heads/main.zip) · [单文件版](ChronoGuard.html) · [接入指南](docs/integration.zh-CN.md)
+**[下载 ChronoGuard.html](https://github.com/dky-ovo/ChronoGuard/releases/latest/download/ChronoGuard.html)** · [源码 ZIP](https://github.com/dky-ovo/ChronoGuard/archive/refs/tags/v0.2.0.zip) · [接入指南](docs/integration.zh-CN.md) · [English](README.md)
 
 **保存时是 01:30，读回来也是 01:30，提醒却早了一小时。**
 
@@ -8,18 +8,18 @@
 
 ChronoGuard 把每条记录和原始请求逐一比对。点选记录即可在 UTC 时间轴查看偏差，复现问题，并把案例转为回归测试。
 
-![伦敦两个 01:30 对应的 UTC 时刻，以及 JavaScript Date 和 SQLite 的实测结果](docs/london.svg)
+![ChronoGuard 在 UTC 时间轴上标出两个平台共同提前一小时的记录](docs/preview.zh-CN.png)
 
 ## 一分钟上手
 
-1. [下载项目](https://github.com/dky-ovo/ChronoGuard/archive/refs/heads/main.zip)，解压后双击 **ChronoGuard.html**。无需注册、安装依赖、启动服务器或联网。
+1. [下载 ChronoGuard.html](https://github.com/dky-ovo/ChronoGuard/releases/latest/download/ChronoGuard.html)，双击后用浏览器打开。无需注册、安装依赖、启动服务器或联网。
 2. 点击右上角「中文」。默认的「伦敦 · 两端共同偏差」包含四条模拟记录，两个平台都把同一闹钟登记早了一小时。点击任意一行，再选择「查看复测」。
 3. 点击标题旁的下拉箭头，选择「实测 · JS 与 SQLite」查看[留存的实测记录](examples/observed.csv)。测试机上的两个解析流程分别选择了前后两次 01:30。JavaScript 改存 UTC，SQLite 改存 Unix 秒后，四条记录都正确读回。
 4. 「导入记录」支持 CSV 文件、粘贴 JSON 或编辑示例。「导出」可保存报告、UTC 修正建议或独立的 Node.js 测试。分享前请核对标识符和记录内容。
 
 ## 测试自己的代码
 
-使用带时区数据的 Node.js 20 或更高版本。命令行工具没有运行时依赖。
+解压[源码 ZIP](https://github.com/dky-ovo/ChronoGuard/archive/refs/tags/v0.2.0.zip)，在项目目录打开终端。使用带时区数据的 Node.js 20 或更高版本。命令行工具没有运行时依赖。
 
 ```sh
 node bin/chronoguard.cjs demo

@@ -1,6 +1,6 @@
 # ChronoGuard
 
-[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/dky-ovo/ChronoGuard/archive/refs/heads/main.zip) · [Single HTML file](ChronoGuard.html) · [Integration guide](docs/integration.md)
+**[Download ChronoGuard.html](https://github.com/dky-ovo/ChronoGuard/releases/latest/download/ChronoGuard.html)** · [Source ZIP](https://github.com/dky-ovo/ChronoGuard/archive/refs/tags/v0.2.0.zip) · [Integration guide](docs/integration.md) · [简体中文](README.zh-CN.md)
 
 **Your app saved 01:30. It read back 01:30. It still lost an hour.**
 
@@ -8,11 +8,11 @@ On the day London turns its clocks back, 01:30 happens twice. A timestamp can lo
 
 ChronoGuard checks each recorded timestamp against the original request. Select a row to see the difference on a UTC timeline, reproduce the failure and turn it into a regression test.
 
-![The two London instants and the results of the JavaScript Date and SQLite round trips](docs/london.svg)
+![ChronoGuard showing a shared one-hour scheduling error on a UTC timeline](docs/preview.png)
 
 ## Try it in a minute
 
-1. [Download the project](https://github.com/dky-ovo/ChronoGuard/archive/refs/heads/main.zip), unzip it and double-click **ChronoGuard.html**. No account, server, package install or internet connection is needed.
+1. [Download ChronoGuard.html](https://github.com/dky-ovo/ChronoGuard/releases/latest/download/ChronoGuard.html) and open it in your browser. It runs offline without an account or an installation.
 2. **London rollback** opens with four synthetic records. Both platforms registered the same alarm an hour early. Click a row, then **View retest**.
 3. Open the dataset selector beside the title and choose **JS Date and SQLite** for [recorded results](examples/observed.csv). On the test machine, the two local-time parsers selected opposite occurrences of 01:30. Keeping UTC in JavaScript and Unix seconds in SQLite preserved all four values.
 4. Choose **Import records** to open a CSV, paste JSON or edit the example. **Export** saves a report, proposed UTC targets or a standalone Node.js test. Review identifiers before sharing files.
@@ -21,7 +21,7 @@ The app opens in English. Select **中文** for Simplified Chinese.
 
 ## Test your code
 
-Use Node.js 20 or newer with time-zone data. The CLI has no runtime dependencies.
+Unpack the [source ZIP](https://github.com/dky-ovo/ChronoGuard/archive/refs/tags/v0.2.0.zip) and open a terminal in the project folder. Use Node.js 20 or newer with time-zone data. The CLI has no runtime dependencies.
 
 ```sh
 node bin/chronoguard.cjs demo

@@ -4,6 +4,8 @@
 
 在仓库根目录运行[内存数据库示例](../examples/sqlite_demo.py)。
 
+![两个 01:30 对应的时间戳和实测偏差](london.svg)
+
 ```sh
 python3 examples/sqlite_demo.py
 ```
