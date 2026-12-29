@@ -16,12 +16,16 @@ async function main(){
     await page.goto(html);
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('#headline').innerText(),'1h early');
-    const checkWidth=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.equal(await page.locator('.topbar').evaluate(e=>getComputedStyle(e).display),'flex');
+    const checkWidth=async()=>{
+      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+      assert.ok(overflow<=1,'Overflow by '+overflow+'px at '+page.viewportSize().width+'px');
+    };
     for(const w of [1360,820,390,320]){
       await page.setViewportSize({width:w,height:900});
+      await page.screenshot({path:'previews/audit-'+w+'.png',fullPage:true});
       await checkWidth();
       assert.ok(await page.locator('.scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Table clipped at '+w);
-      await page.screenshot({path:'previews/audit-'+w+'.png',fullPage:true});
     }
     await page.setViewportSize({width:390,height:900});
     await page.locator('#lang').click();
