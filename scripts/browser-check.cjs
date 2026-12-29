@@ -29,11 +29,16 @@ async function main(){
     await page.setViewportSize({width:1360,height:920});
     await page.locator('#tbody tr').nth(2).click();
     assert.equal(await page.locator('#headline').innerText(),'Exact match');
+    await page.locator('#preset').selectOption('3');
+    assert.equal(await page.locator('#status').textContent(),'Recorded run');
+    await page.locator('#preset').selectOption('0');
     await page.locator('#importBtn').click();
     await page.locator('#file').setInputFiles('examples/observed.csv');
     await page.waitForFunction(()=>document.querySelector('#data').value.includes('SQLite'));
     await page.locator('#auditNow').click();
-    assert.equal(await page.locator('#status').innerText().then(s=>s.toLowerCase()),'recorded run');
+    assert.equal(await page.locator('#status').textContent(),'Imported');
+    assert.equal(await page.locator('#headline').textContent(),'Fixed');
+    assert.equal(await page.locator('#tbody tr').count(),4);
     await page.locator('#exportBtn').click();
     const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#test').click()]);
     assert.equal(download.suggestedFilename(),'regression.test.cjs');
